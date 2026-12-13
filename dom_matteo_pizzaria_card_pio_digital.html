@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom Matteo Pizzaria | Penápolis - SP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Google: Playfair Display (elegância artesanal) e Inter (leitura moderna) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0f0e0d',
+                            900: '#171514',
+                            800: '#221f1d',
+                            700: '#2e2a27',
+                        },
+                        tomato: {
+                            500: '#d94832',
+                            600: '#c0392b',
+                            700: '#9e2b20',
+                        },
+                        amber: {
+                            400: '#f5b041',
+                            500: '#e69d24',
+                        },
+                        cream: '#f9f6f0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ocultar barra de rolagem horizontal nas abas de categorias mantendo funcionalidade */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-charcoal-950 text-cream antialiased selection:bg-tomato-600 selection:text-white pb-24">
+
+    <!-- Faixa Superior Discreta de Apresentação (Ideal para demonstração ao dono) -->
+    <div class="bg-amber-500/15 border-b border-amber-500/30 text-amber-400 text-xs py-2 px-4 text-center">
+        <span>✨ <strong>Proposta Visual & Cardápio Interativo</strong> — Desenvolvido exclusivamente para <strong>Dom Matteo Pizzaria (Penápolis/SP)</strong></span>
+    </div>
+
+    <!-- Cabeçalho / Navegação -->
+    <header class="sticky top-0 z-40 bg-charcoal-950/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-tomato-600 flex items-center justify-center text-white shadow-lg shadow-tomato-600/30 group-hover:scale-105 transition-transform">
+                    <i data-lucide="pizza" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white block leading-none">Dom Matteo</span>
+                    <span class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-medium">Pizzaria Artesanal</span>
+                </div>
+            </a>
+
+            <!-- Links Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-300">
+                <a href="#cardapio" class="hover:text-amber-400 transition-colors">Cardápio Digital</a>
+                <a href="#diferenciais" class="hover:text-amber-400 transition-colors">Nossa Massa</a>
+                <a href="#localizacao" class="hover:text-amber-400 transition-colors">Localização & Horários</a>
+            </nav>
+
+            <!-- Botão Ação Rápida Header -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openCartModal()" class="relative p-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-white/10 text-cream transition-colors" aria-label="Ver sacola">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-tomato-500 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                </button>
+                <a href="https://wa.me/5518991070672?text=Ol%C3%A1%2C%20Dom%20Matteo!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-all shadow-lg shadow-emerald-600/20">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-white/5">
+        <!-- Efeito de luz quente de fundo -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-tomato-600/15 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Coluna Texto -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Badges de Reputação e Status -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
+                        <span class="inline-flex items-center gap-1.5 bg-amber-400/15 border border-amber-400/30 text-amber-400 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full">
+                            <span>Nota 5.0</span>
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                            <span>no Google</span>
+                        </span>
+                        <span id="status-badge" class="inline-flex items-center gap-2 bg-charcoal-800 border border-white/10 text-stone-300 text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full">
+                            <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            <span id="status-text">Verificando horário...</span>
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.12] mb-5">
+                        A verdadeira pizza artesanal no coração de <span class="text-tomato-500 italic">Penápolis</span>.
+                    </h1>
+
+                    <p class="text-stone-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Massa de fermentação cuidadosa, bordas douradas e recheios generosos preparados na hora. Escolha seus sabores abaixo e envie seu pedido direto para o nosso WhatsApp sem taxas de aplicativos.
+                    </p>
+
+                    <!-- CTAs Principais -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#cardapio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-tomato-600 hover:bg-tomato-500 text-white font-semibold px-7 py-4 rounded-2xl transition-all shadow-xl shadow-tomato-600/25 text-base">
+                            <i data-lucide="utensils" class="w-5 h-5"></i>
+                            <span>Montar Meu Pedido</span>
+                        </a>
+                        <a href="https://wa.me/5518991070672?text=Ol%C3%A1%2C%20Dom%20Matteo!%20Vi%20o%20site%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-charcoal-800 hover:bg-charcoal-700 border border-white/15 text-white font-semibold px-7 py-4 rounded-2xl transition-all text-base">
+                            <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
+                            <span>Pedir pelo WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Micro-informação de endereço -->
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm text-stone-400">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-tomato-500 shrink-0"></i>
+                            <span>Av. Eduardo de Castilho, 1221 - Bairro Leste, Penápolis</span>
+                        </div>
+                        <span class="hidden sm:inline text-stone-600">•</span>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>(18) 99107-0672</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual / Destaque -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-charcoal-900 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x650/221f1d/f5b041?text=Dom+Matteo+Pizzaria'"
+                             alt="Pizza artesanal assada no forno"
+                             class="w-full h-72 sm:h-96 object-cover object-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/30 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6">
+                            <div class="bg-charcoal-900/90 backdrop-blur-md border border-white/10 rounded-2xl p-4 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-amber-400 font-semibold uppercase tracking-wider">Avaliação dos Clientes</p>
+                                    <p class="text-white font-bold text-base mt-0.5">Excelência 5.0 em Penápolis</p>
+                                    <p class="text-stone-400 text-xs mt-0.5">Entrega rápida ou retirada no balcão</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex flex-col items-center justify-center text-amber-400 shrink-0">
+                                    <span class="font-bold text-sm leading-none">5.0</span>
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 mt-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Diferenciais -->
+    <section id="diferenciais" class="py-12 sm:py-16 bg-charcoal-900/50 border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-charcoal-900 border border-white/10 rounded-2xl p-5 hover:border-tomato-500/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-tomato-600/15 text-tomato-500 flex items-center justify-center mb-4">
+                        <i data-lucide="flame" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-1.5">Massa Artesanal</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Aberta na hora para garantir leveza, crocância por fora e maciez por dentro.</p>
+                </div>
+
+                <div class="bg-charcoal-900 border border-white/10 rounded-2xl p-5 hover:border-amber-400/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-4">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-1.5">Ingredientes Selecionados</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Queijos de primeira linha, molho de tomate temperado e insumos sempre frescos.</p>
+                </div>
+
+                <div class="bg-charcoal-900 border border-white/10 rounded-2xl p-5 hover:border-emerald-400/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+                        <i data-lucide="bike" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-1.5">Entrega Rápida</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Delivery ágil em toda Penápolis para sua pizza chegar quentinha na sua mesa.</p>
+                </div>
+
+                <div class="bg-charcoal-900 border border-white/10 rounded-2xl p-5 hover:border-tomato-500/40 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-tomato-600/15 text-tomato-500 flex items-center justify-center mb-4">
+                        <i data-lucide="store" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base mb-1.5">Retirada no Balcão</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Peça antecipadamente pelo WhatsApp e retire sem espera na Av. Eduardo de Castilho.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção do Cardápio Interativo -->
+    <section id="cardapio" class="py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Cabeçalho do Cardápio -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]">Faça sua escolha</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Cardápio Digital</h2>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-charcoal-800 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-stone-300">
+                    <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                    <span>Valores ilustrativos configuráveis conforme o cardápio oficial da casa</span>
+                </div>
+            </div>
+
+            <!-- Barra de Busca e Filtros de Categoria -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center mb-8">
+                <!-- Abas -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
+                    <button onclick="filterCategory('todos')" data-cat="todos" class="cat-btn active px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-tomato-600 text-white shadow-lg shadow-tomato-600/20">
+                        Todos os Itens
+                    </button>
+                    <button onclick="filterCategory('tradicionais')" data-cat="tradicionais" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-charcoal-800 text-stone-300 hover:bg-charcoal-700">
+                        Pizzas Tradicionais
+                    </button>
+                    <button onclick="filterCategory('especiais')" data-cat="especiais" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-charcoal-800 text-stone-300 hover:bg-charcoal-700">
+                        Pizzas Especiais
+                    </button>
+                    <button onclick="filterCategory('doces')" data-cat="doces" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-charcoal-800 text-stone-300 hover:bg-charcoal-700">
+                        Pizzas Doces
+                    </button>
+                    <button onclick="filterCategory('bebidas')" data-cat="bebidas" class="cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-charcoal-800 text-stone-300 hover:bg-charcoal-700">
+                        Bebidas
+                    </button>
+                </div>
+
+                <!-- Campo de busca rápida -->
+                <div class="relative w-full sm:w-64">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" oninput="renderMenu()" placeholder="Buscar sabor ou ingrediente..."
+                           class="w-full bg-charcoal-900 border border-white/10 focus:border-amber-400 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-stone-500 outline-none transition-colors">
+                </div>
+            </div>
+
+            <!-- Grid de Itens do Cardápio -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Os cards são renderizados dinamicamente via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Localização e Horários -->
+    <section id="localizacao" class="py-14 sm:py-20 bg-charcoal-900 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-400 text-xs font-bold uppercase tracking-[0.2em]">Onde Estamos</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Localização e Horários</h2>
+                <p class="text-stone-400 text-sm sm:text-base mt-2">Atendimento presencial para retirada no balcão ou delivery rápido em toda Penápolis.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Card Endereço -->
+                <div class="bg-charcoal-950 border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-tomato-600/15 text-tomato-500 flex items-center justify-center mb-5">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Endereço</h3>
+                        <p class="text-stone-300 text-sm leading-relaxed">
+                            Av. Eduardo de Castilho, 1221<br>
+                            Bairro Leste — Penápolis - SP<br>
+                            CEP: 16300-021
+                        </p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Av.+Eduardo+de+Castilho,+1221+-+Bairro+Leste,+Pen%C3%A1polis+-+SP,+16300-021" target="_blank" rel="noopener noreferrer"
+                       class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-charcoal-800 hover:bg-charcoal-700 border border-white/10 text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors">
+                        <i data-lucide="navigation" class="w-4 h-4 text-tomato-500"></i>
+                        <span>Abrir no Google Maps</span>
+                    </a>
+                </div>
+
+                <!-- Card Horários -->
+                <div class="bg-charcoal-950 border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-5">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-3">Horário de Funcionamento</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-center justify-between pb-2.5 border-b border-white/10">
+                                <span class="text-stone-400">Segunda a Quinta</span>
+                                <span class="text-white font-semibold">19h às 23h</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-stone-400">Sexta a Domingo</span>
+                                <span class="text-amber-400 font-semibold">19h às 23h30</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 bg-charcoal-900 rounded-xl p-3 text-xs text-stone-400 flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                        <span>Finais de semana com horário estendido para você aproveitar!</span>
+                    </div>
+                </div>
+
+                <!-- Card Contato Direto -->
+                <div class="bg-charcoal-950 border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+                            <i data-lucide="phone-call" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2">Atendimento & Delivery</h3>
+                        <p class="text-stone-300 text-sm leading-relaxed mb-3">
+                            Faça seu pedido diretamente pelo nosso WhatsApp oficial sem intermediários:
+                        </p>
+                        <p class="text-xl font-bold text-white tracking-wide">(18) 99107-0672</p>
+                    </div>
+                    <a href="https://wa.me/5518991070672?text=Ol%C3%A1%2C%20Dom%20Matteo!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer"
+                       class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-3 px-4 rounded-xl transition-colors shadow-lg shadow-emerald-600/20">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Chamar no WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé Discreto -->
+    <footer class="bg-charcoal-950 border-t border-white/10 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serif text-lg font-bold text-white">Dom Matteo Pizzaria</p>
+                <p class="text-xs text-stone-500 mt-0.5">Av. Eduardo de Castilho, 1221 - Bairro Leste, Penápolis - SP</p>
+            </div>
+            <div class="text-xs text-stone-400 bg-charcoal-900 border border-white/10 px-4 py-2.5 rounded-xl">
+                Modelo demonstrativo de presença digital desenvolvido especialmente para <strong class="text-amber-400">Dom Matteo Pizzaria</strong>.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Barra Flutuante Inferior do Carrinho (Aparece quando há itens no pedido) -->
+    <div id="floating-cart-bar" class="hidden fixed bottom-4 left-4 right-4 z-40 max-w-2xl mx-auto">
+        <button onclick="openCartModal()" class="w-full bg-tomato-600 hover:bg-tomato-500 text-white rounded-2xl p-4 shadow-2xl shadow-black/70 border border-white/15 flex items-center justify-between transition-all">
+            <div class="flex items-center gap-3">
+                <div class="bg-black/25 w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm" id="floating-count">0</div>
+                <div class="text-left">
+                    <p class="text-xs text-red-100 font-medium">Seu Pedido</p>
+                    <p class="text-sm sm:text-base font-bold leading-tight">Ver Sacola & Finalizar</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-base sm:text-lg" id="floating-total">R$ 0,00</span>
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- Modal de Personalização do Item (Tamanho / Borda) -->
+    <div id="item-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-charcoal-900 border border-white/15 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-fade-in">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <span id="modal-item-cat" class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Pizza</span>
+                    <h3 id="modal-item-name" class="font-serif text-2xl font-bold text-white mt-0.5">Nome da Pizza</h3>
+                    <p id="modal-item-desc" class="text-stone-400 text-xs mt-1 leading-relaxed">Ingredientes...</p>
+                </div>
+                <button onclick="closeItemModal()" class="p-2 rounded-xl bg-charcoal-800 text-stone-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Opções para Pizzas -->
+            <div id="pizza-options-container" class="space-y-4 my-5">
+                <!-- Tamanho -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">1. Escolha o Tamanho</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="pizza-size" value="Grande (8 fatias)" data-multiplier="1" checked onchange="updateModalPrice()" class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-white/10 bg-charcoal-950 peer-checked:border-tomato-500 peer-checked:bg-tomato-600/15 transition-all">
+                                <p class="text-sm font-bold text-white">Grande</p>
+                                <p class="text-xs text-stone-400">8 fatias • Valor padrão</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="pizza-size" value="Broto (4 fatias)" data-multiplier="0.72" onchange="updateModalPrice()" class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-white/10 bg-charcoal-950 peer-checked:border-tomato-500 peer-checked:bg-tomato-600/15 transition-all">
+                                <p class="text-sm font-bold text-white">Broto</p>
+                                <p class="text-xs text-stone-400">4 fatias • Individual</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Borda -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">2. Escolha a Borda</label>
+                    <select id="pizza-crust" onchange="updateModalPrice()" class="w-full bg-charcoal-950 border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white outline-none focus:border-amber-400">
+                        <option value="Tradicional (Sem recheio)" data-extra="0">Tradicional (Sem recheio) — Grátis</option>
+                        <option value="Borda de Catupiry" data-extra="8">Borda Recheada de Catupiry (+ R$ 8,00)</option>
+                        <option value="Borda de Cheddar" data-extra="8">Borda Recheada de Cheddar (+ R$ 8,00)</option>
+                        <option value="Borda de Chocolate" data-extra="10">Borda Recheada de Chocolate (+ R$ 10,00)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Observação -->
+            <div class="mb-6">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-1.5">Observação (Opcional)</label>
+                <input type="text" id="item-notes" placeholder="Ex: Sem cebola, bem assada..." class="w-full bg-charcoal-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-stone-500 outline-none focus:border-amber-400">
+            </div>
+
+            <!-- Botão Confirmar Adição -->
+            <button onclick="confirmAddToCart()" class="w-full bg-tomato-600 hover:bg-tomato-500 text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-between transition-colors shadow-lg shadow-tomato-600/25">
+                <span>Adicionar ao Pedido</span>
+                <span id="modal-item-price">R$ 0,00</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal da Sacola / Finalização no WhatsApp -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-charcoal-900 border border-white/15 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-tomato-500"></i>
+                    <h3 class="font-serif text-xl font-bold text-white">Resumo do Pedido</h3>
+                </div>
+                <button onclick="closeCartModal()" class="p-2 rounded-xl bg-charcoal-800 text-stone-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Itens -->
+            <div id="cart-items-list" class="py-4 overflow-y-auto flex-1 space-y-3">
+                <!-- Preenchido via JS -->
+            </div>
+
+            <!-- Opções de Entrega e Pagamento -->
+            <div id="cart-checkout-form" class="pt-4 border-t border-white/10 space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold mb-1">Recebimento</label>
+                        <select id="delivery-type" onchange="toggleAddressField()" class="w-full bg-charcoal-950 border border-white/15 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white outline-none">
+                            <option value="Entrega (Delivery)">Entrega (Delivery)</option>
+                            <option value="Retirada no Balcão">Retirada no Balcão</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold mb-1">Pagamento</label>
+                        <select id="payment-method" class="w-full bg-charcoal-950 border border-white/15 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white outline-none">
+                            <option value="Pix">Pix</option>
+                            <option value="Cartão (Maquininha)">Cartão (Crédito/Débito)</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="address-field-container">
+                    <label class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold mb-1">Endereço para Entrega em Penápolis</label>
+                    <input type="text" id="customer-address" placeholder="Rua, número e bairro..." class="w-full bg-charcoal-950 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-stone-500 outline-none focus:border-amber-400">
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                    <span class="text-sm text-stone-400">Total Estimado:</span>
+                    <span id="cart-modal-total" class="text-xl font-bold text-amber-400">R$ 0,00</span>
+                </div>
+
+                <button onclick="sendOrderToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-600/25">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Finalizar Pedido no WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="hidden fixed top-20 right-4 z-50 bg-charcoal-800 border border-emerald-500/40 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">Item adicionado ao pedido!</span>
+    </div>
+
+    <script>
+        // Dados do Cardápio (Valores ilustrativos realistas para o interior de SP - facilmente editáveis)
+        const menuItems = [
+            {
+                id: 1,
+                name: "Calabresa Especial",
+                category: "tradicionais",
+                price: 48.00,
+                badge: "Mais Pedida",
+                description: "Molho de tomate artesanal, muçarela derretida, calabresa fatiada selecionada, cebola roxa, azeitonas pretas e orégano."
+            },
+            {
+                id: 2,
+                name: "Margherita Tradicional",
+                category: "tradicionais",
+                price: 46.00,
+                badge: "Clássica",
+                description: "Molho de tomate da casa, camada generosa de muçarela, rodelas de tomate fresco, manjericão colhido no dia e fio de azeite."
+            },
+            {
+                id: 3,
+                name: "Frango com Catupiry",
+                category: "tradicionais",
+                price: 52.00,
+                badge: "",
+                description: "Peito de frango desfiado e temperado na casa, coberto com autêntico Catupiry cremoso, milho e orégano."
+            },
+            {
+                id: 4,
+                name: "Portuguesa Completa",
+                category: "tradicionais",
+                price: 54.00,
+                badge: "",
+                description: "Molho artesanal, muçarela, presunto cozido, ovos, cebola, ervilha fresca, palmito e azeitonas."
+            },
+            {
+                id: 5,
+                name: "Moda Dom Matteo",
+                category: "especiais",
+                price: 62.00,
+                badge: "Especial da Casa",
+                description: "Nossa receita exclusiva: muçarela, lombo canadense defumado, cream cheese, bacon crocante e alho frito dourado."
+            },
+            {
+                id: 6,
+                name: "Quatro Queijos Artesanal",
+                category: "especiais",
+                price: 58.00,
+                badge: "",
+                description: "Harmonização cremosa de muçarela, provolone defumado, gorgonzola suave e parmesão gratinado."
+            },
+            {
+                id: 7,
+                name: "Carne Seca com Cream Cheese",
+                category: "especiais",
+                price: 64.00,
+                badge: "Destaque",
+                description: "Carne seca desfiada acebolada, muçarela, toque de cream cheese e pimenta biquinho suave."
+            },
+            {
+                id: 8,
+                name: "Chocolate com Morango",
+                category: "doces",
+                price: 50.00,
+                badge: "Doce",
+                description: "Massa doce crocante com creme de chocolate ao leite derretido e morangos frescos fatiados."
+            },
+            {
+                id: 9,
+                name: "Banana Nevada",
+                category: "doces",
+                price: 47.00,
+                badge: "",
+                description: "Banana fatiada caramelizada com açúcar e canela, coberta com chocolate branco cremoso."
+            },
+            {
+                id: 10,
+                name: "Coca-Cola 2 Litros",
+                category: "bebidas",
+                price: 14.00,
+                badge: "Gelada",
+                description: "Refrigerante Coca-Cola garrafa 2L bem gelada para acompanhar seu pedido."
+            },
+            {
+                id: 11,
+                name: "Guaraná Antarctica 2 Litros",
+                category: "bebidas",
+                price: 12.00,
+                badge: "",
+                description: "Refrigerante Guaraná Antarctica garrafa 2L gelado."
+            }
+        ];
+
+        let currentCategory = 'todos';
+        let cart = [];
+        let selectedItem = null;
+
+        // Formatar moeda BRL
+        function formatBRL(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Atualizar status de funcionamento em tempo real (Seg-Qui 19h-23h | Sex-Dom 19h-23h30)
+        function updateOperatingStatus() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Domingo, 1 = Segunda ... 6 = Sábado
+            const hour = now.getHours();
+            const minutes = now.getMinutes();
+            const currentTime = hour + minutes / 60;
+
+            const isWeekend = (day === 0 || day === 5 || day === 6);
+            const openHour = 19.0;
+            const closeHour = isWeekend ? 23.5 : 23.0;
+
+            const dot = document.getElementById('status-dot');
+            const text = document.getElementById('status-text');
+
+            if (currentTime >= openHour && currentTime < closeHour) {
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                text.textContent = isWeekend ? "Aberto agora • Até 23h30" : "Aberto agora • Até 23h";
+                text.className = "text-emerald-400 font-semibold";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-amber-400";
+                text.textContent = isWeekend ? "Abre hoje às 19h (até 23h30)" : "Abre hoje às 19h (até 23h)";
+                text.className = "text-stone-300";
+            }
+        }
+
+        // Filtrar categoria
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn active px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-tomato-600 text-white shadow-lg shadow-tomato-600/20";
+                } else {
+                    btn.className = "cat-btn px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-charcoal-800 text-stone-300 hover:bg-charcoal-700";
+                }
+            });
+            renderMenu();
+        }
+
+        // Renderizar cards do cardápio
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const search = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = menuItems.filter(item => {
+                const matchCat = currentCategory === 'todos' || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(search) || item.description.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-charcoal-900/60 rounded-2xl border border-white/10">
+                        <p class="text-stone-400 text-sm">Nenhum item encontrado com essa busca.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-charcoal-900 border border-white/10 hover:border-amber-400/40 rounded-2xl p-5 flex flex-col justify-between transition-all group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-xl font-bold text-white group-hover:text-amber-400 transition-colors">${item.name}</h3>
+                            ${item.badge ? `<span class="shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-tomato-600/20 text-tomato-400 border border-tomato-500/30">${item.badge}</span>` : ''}
+                        </div>
+                        <p class="text-stone-400 text-xs sm:text-sm leading-relaxed mb-5">${item.description}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-stone-500 block">${item.category === 'bebidas' ? 'Unidade' : 'A partir de'}</span>
+                            <span class="text-lg font-bold text-white">${formatBRL(item.category === 'bebidas' ? item.price : item.price * 0.72)}</span>
+                        </div>
+                        <button onclick="openItemModal(${item.id})"
+                                class="inline-flex items-center gap-1.5 bg-charcoal-800 hover:bg-tomato-600 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl border border-white/10 hover:border-tomato-500 transition-all">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Adicionar</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Abrir modal de personalização
+        function openItemModal(id) {
+            selectedItem = menuItems.find(i => i.id === id);
+            if (!selectedItem) return;
+
+            document.getElementById('modal-item-name').textContent = selectedItem.name;
+            document.getElementById('modal-item-desc').textContent = selectedItem.description;
+            document.getElementById('item-notes').value = '';
+
+            const isDrink = selectedItem.category === 'bebidas';
+            document.getElementById('modal-item-cat').textContent = isDrink ? 'Bebida' : 'Pizza Artesanal';
+            document.getElementById('pizza-options-container').style.display = isDrink ? 'none' : 'block';
+
+            // Resetar opções padrão
+            const radios = document.getElementsByName('pizza-size');
+            if (radios[0]) radios[0].checked = true;
+            document.getElementById('pizza-crust').selectedIndex = 0;
+
+            updateModalPrice();
+            document.getElementById('item-modal').classList.remove('hidden');
+        }
+
+        function closeItemModal() {
+            document.getElementById('item-modal').classList.add('hidden');
+            selectedItem = null;
+        }
+
+        function updateModalPrice() {
+            if (!selectedItem) return;
+            let finalPrice = selectedItem.price;
+
+            if (selectedItem.category !== 'bebidas') {
+                const selectedSize = document.querySelector('input[name="pizza-size"]:checked');
+                const multiplier = parseFloat(selectedSize.dataset.multiplier);
+                const crustSelect = document.getElementById('pizza-crust');
+                const extraCrust = parseFloat(crustSelect.options[crustSelect.selectedIndex].dataset.extra);
+
+                finalPrice = (selectedItem.price * multiplier) + extraCrust;
+            }
+
+            document.getElementById('modal-item-price').textContent = formatBRL(finalPrice);
+        }
+
+        function confirmAddToCart() {
+            if (!selectedItem) return;
+
+            let finalPrice = selectedItem.price;
+            let details = '';
+
+            if (selectedItem.category !== 'bebidas') {
+                const selectedSize = document.querySelector('input[name="pizza-size"]:checked');
+                const multiplier = parseFloat(selectedSize.dataset.multiplier);
+                const crustSelect = document.getElementById('pizza-crust');
+                const extraCrust = parseFloat(crustSelect.options[crustSelect.selectedIndex].dataset.extra);
+
+                finalPrice = (selectedItem.price * multiplier) + extraCrust;
+                details = `${selectedSize.value} • ${crustSelect.value}`;
+            } else {
+                details = 'Unidade';
+            }
+
+            const notes = document.getElementById('item-notes').value.trim();
+
+            cart.push({
+                uid: Date.now(),
+                name: selectedItem.name,
+                details: details,
+                notes: notes,
+                price: finalPrice
+            });
+
+            closeItemModal();
+            updateCartUI();
+            showToast(`"${selectedItem.name}" adicionada ao pedido!`);
+        }
+
+        function removeFromCart(uid) {
+            cart = cart.filter(item => item.uid !== uid);
+            updateCartUI();
+            renderCartModalItems();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.length;
+            const totalValue = cart.reduce((acc, item) => acc + item.price, 0);
+
+            const badge = document.getElementById('header-cart-badge');
+            const floatingBar = document.getElementById('floating-cart-bar');
+
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove('hidden');
+
+                document.getElementById('floating-count').textContent = totalItems;
+                document.getElementById('floating-total').textContent = formatBRL(totalValue);
+                floatingBar.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+                floatingBar.classList.add('hidden');
+            }
+        }
+
+        function openCartModal() {
+            renderCartModalItems();
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function toggleAddressField() {
+            const type = document.getElementById('delivery-type').value;
+            const container = document.getElementById('address-field-container');
+            container.style.display = type.includes('Retirada') ? 'none' : 'block';
+        }
+
+        function renderCartModalItems() {
+            const list = document.getElementById('cart-items-list');
+            const form = document.getElementById('cart-checkout-form');
+            const totalEl = document.getElementById('cart-modal-total');
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-10">
+                        <p class="text-stone-400 text-sm">Sua sacola está vazia no momento.</p>
+                        <button onclick="closeCartModal()" class="mt-3 text-amber-400 text-xs font-semibold underline">Escolher sabores no cardápio</button>
+                    </div>
+                `;
+                form.classList.add('hidden');
+                return;
+            }
+
+            form.classList.remove('hidden');
+            const totalValue = cart.reduce((acc, item) => acc + item.price, 0);
+            totalEl.textContent = formatBRL(totalValue);
+
+            list.innerHTML = cart.map(item => `
+                <div class="bg-charcoal-950 border border-white/10 rounded-2xl p-3.5 flex items-start justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-white text-sm">${item.name}</p>
+                        <p class="text-xs text-stone-400 mt-0.5">${item.details}</p>
+                        ${item.notes ? `<p class="text-xs text-amber-400 mt-1">Obs: ${item.notes}</p>` : ''}
+                        <p class="text-sm font-semibold text-emerald-400 mt-1.5">${formatBRL(item.price)}</p>
+                    </div>
+                    <button onclick="removeFromCart(${item.uid})" class="p-2 rounded-lg text-stone-500 hover:text-tomato-500 hover:bg-charcoal-800 transition-colors" title="Remover item">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Gerar mensagem formatada e abrir WhatsApp da Dom Matteo (5518991070672)
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) return;
+
+            const deliveryType = document.getElementById('delivery-type').value;
+            const paymentMethod = document.getElementById('payment-method').value;
+            const address = document.getElementById('customer-address').value.trim();
+
+            if (deliveryType.includes('Entrega') && !address) {
+                showToast("Por favor, informe seu endereço para entrega!");
+                document.getElementById('customer-address').focus();
+                return;
+            }
+
+            let message = `*NOVO PEDIDO - DOM MATTEO PIZZARIA* 🍕\n\n`;
+            message += `*Itens do Pedido:*\n`;
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. *${item.name}* (${item.details}) - ${formatBRL(item.price)}\n`;
+                if (item.notes) {
+                    message += `   _Obs: ${item.notes}_\n`;
+                }
+            });
+
+            const totalValue = cart.reduce((acc, item) => acc + item.price, 0);
+            message += `\n*Total Estimado:* ${formatBRL(totalValue)}\n`;
+            message += `*Forma de Recebimento:* ${deliveryType}\n`;
+            if (deliveryType.includes('Entrega')) {
+                message += `*Endereço:* ${address}\n`;
+            }
+            message += `*Pagamento:* ${paymentMethod}\n\n`;
+            message += `_Pedido enviado pelo Cardápio Digital_`;
+
+            const phone = "5518991070672";
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateOperatingStatus();
+            renderMenu();
+        });
+    </script>
+</body>
+</html>
